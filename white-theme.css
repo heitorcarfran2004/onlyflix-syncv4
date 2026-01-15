@@ -1,0 +1,208 @@
+/* FORCE WHITE THEME & OVERRIDE TAILWIND DARK MODE - V2 (SAFER) */
+
+/* 1. Override Root Variables to flip the theme */
+:root {
+    --background: 0 0% 100% !important;
+    /* White */
+    --foreground: 0 0% 7% !important;
+    /* Dark Text */
+    --card: 0 0% 97% !important;
+    /* Snow White */
+    --card-foreground: 0 0% 7% !important;
+    --popover: 0 0% 100% !important;
+    --popover-foreground: 0 0% 7% !important;
+    --primary: 348 100% 45% !important;
+    --primary-foreground: 0 0% 98% !important;
+    --secondary: 0 0% 96% !important;
+    --secondary-foreground: 0 0% 11% !important;
+    --muted: 0 0% 96% !important;
+    --muted-foreground: 0 0% 40% !important;
+    --accent: 0 0% 96% !important;
+    --accent-foreground: 0 0% 11% !important;
+    --destructive: 0 84.2% 60.2% !important;
+    --destructive-foreground: 0 0% 98% !important;
+    --border: 0 0% 90% !important;
+    --input: 0 0% 90% !important;
+    --ring: 348 100% 45% !important;
+}
+
+/* 2. Global Resets */
+body,
+html {
+    background-color: #ffffff !important;
+    color: #111111 !important;
+    background-image: none !important;
+}
+
+/* 3. Safe Background Overrides (NO WILDCARDS on bg-black to avoid breaking overlays) */
+.bg-black {
+    background-color: #ffffff !important;
+}
+
+.bg-zinc-900 {
+    background-color: #ffffff !important;
+}
+
+.bg-neutral-900 {
+    background-color: #ffffff !important;
+}
+
+.bg-slate-900 {
+    background-color: #ffffff !important;
+}
+
+.bg-gray-900 {
+    background-color: #ffffff !important;
+}
+
+.bg-\[\#000\] {
+    background-color: #ffffff !important;
+}
+
+.bg-\[\#111\] {
+    background-color: #ffffff !important;
+}
+
+.bg-\[\#0f0f0f\] {
+    background-color: #ffffff !important;
+}
+
+.bg-\[\#000000\] {
+    background-color: #ffffff !important;
+}
+
+/* 4. Kill Dark Overlays (Make them transparent, not white) */
+.bg-black\/90,
+.bg-black\/80,
+.bg-black\/75,
+.bg-black\/70,
+.bg-black\/60,
+.bg-black\/50,
+.bg-black\/40,
+.bg-black\/30,
+.bg-black\/20,
+.bg-black\/10,
+.bg-black\/5 {
+    background-color: transparent !important;
+    pointer-events: none !important;
+}
+
+/* Kill Gradients */
+.bg-gradient-to-t,
+.bg-gradient-to-b,
+.bg-gradient-to-r,
+.bg-gradient-to-l,
+.bg-gradient-to-br,
+.bg-gradient-to-bl,
+.bg-gradient-to-tr,
+.bg-gradient-to-tl {
+    background-image: none !important;
+    background-color: transparent !important;
+}
+
+/* 5. Text Overrides */
+.text-white,
+.text-zinc-50,
+.text-slate-50,
+.text-gray-50,
+.text-\[\#fff\],
+.text-\[\#ffffff\],
+.text-\[\#f0f0f0\] {
+    color: #111111 !important;
+}
+
+.text-gray-400,
+.text-zinc-400,
+.text-slate-400,
+.text-gray-300,
+.text-zinc-300 {
+    color: #444444 !important;
+}
+
+.text-gray-500,
+.text-zinc-500 {
+    color: #666666 !important;
+}
+
+/* 6. Card & Border Overrides */
+.border-zinc-800,
+.border-gray-800,
+.border-slate-800,
+.border-\[\#222\],
+.border-\[\#333\] {
+    border-color: #eaeaea !important;
+}
+
+/* Ensure card backgrounds are white */
+.card,
+[class*="card"] {
+    background-color: #ffffff !important;
+}
+
+/* 7. Video visibility (CRITICAL) */
+video,
+iframe,
+object,
+embed {
+    background-color: #000 !important;
+    z-index: 50 !important;
+    position: relative !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.video-wrapper,
+.video-container {
+    background: transparent !important;
+}
+
+/* 8. Fix Buttons (Clickability) */
+button,
+.btn,
+[role="button"],
+a[class*="btn"] {
+    z-index: 100 !important;
+    pointer-events: auto !important;
+    position: relative !important;
+}
+
+/* Specifically the purchase buttons */
+.btn-comprar1190,
+.btn-comprar1990 {
+    z-index: 9999 !important;
+}
+
+/* 9. CARD TEXT PROTECTION (New Anti-Bug Rule) */
+/* Ensure text in cards sits above any absolute overlays */
+.relative h3,
+.relative h4,
+.relative p,
+.relative span,
+.relative div h3,
+.relative div h4,
+.relative div p {
+    position: relative !important;
+    z-index: 60 !important;
+    /* Higher than video (50) */
+}
+
+/* Protect the "CONTEÚDO EXCLUSIVO" footer text specifically if we can guess its container */
+/* Assuming it might be a div with text-center or similar at the bottom of a relative card */
+.relative .absolute.inset-0 {
+    /* If this is an overlay, make sure it doesn't block text */
+    /* We can't reduce its size easily, but we made it transparent above */
+    pointer-events: none !important;
+    z-index: 40 !important;
+    /* Lower than text */
+}
+
+/* 10. Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+    background: #fff;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 5px;
+}

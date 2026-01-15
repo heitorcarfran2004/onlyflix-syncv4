@@ -1,0 +1,101 @@
+/* CSS for Video End Overlay */
+.mf-video-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.85);
+    /* Dark semi-transparent */
+    backdrop-filter: blur(4px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 100 !important;
+    text-align: center;
+    padding: 1rem;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.mf-video-overlay h3 {
+    font-size: 1.25rem;
+    /* 20px */
+    font-weight: 800;
+    color: #ffffff !important;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+}
+
+.mf-video-overlay p {
+    font-size: 0.875rem;
+    /* 14px */
+    color: #e5e5e5 !important;
+    margin-bottom: 1rem;
+    max-width: 90%;
+    line-height: 1.4;
+}
+
+.mf-overlay-btn {
+    background-color: #dc2626 !important;
+    /* Red */
+    color: #ffffff !important;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 0.75rem 2rem;
+    border-radius: 0.5rem;
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-size: 0.9rem;
+}
+
+.mf-overlay-btn:hover {
+    background-color: #b91c1c !important;
+}
+
+/* PLAY BUTTON STYLES */
+.mf-play-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 4rem;
+    /* 64px - Slightly larger for Hero/General visibility */
+    height: 4rem;
+    background-color: rgba(0, 0, 0, 0.6);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 80 !important;
+    /* High Z-Index to stay on top */
+    pointer-events: none;
+    /* Let clicks pass through to video/container */
+    transition: opacity 0.2s, transform 0.2s;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* SVG Icon inner */
+.mf-play-icon svg {
+    width: 2rem;
+    height: 2rem;
+    fill: #ffffff;
+    margin-left: 4px;
+    /* Visual centering adjustment */
+}
+
+/* Hide when playing (will be toggled via JS or class) */
+.mf-play-icon.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0.9);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
